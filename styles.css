@@ -1,0 +1,289 @@
+/* =========================
+   VARIABLES (Style Guide)
+========================= */
+:root {
+  /* Primary */
+  --red-500: hsl(356, 100%, 66%);
+  --red-400: hsl(355, 100%, 74%);
+  --blue-900: hsl(208, 49%, 24%);
+
+  /* Neutral */
+  --white: hsl(0, 100%, 100%);
+  --gray-600: hsl(207, 13%, 34%);
+  --gray-900: hsl(240, 10%, 16%);
+
+  /* Gradients */
+  --gradient-intro: linear-gradient(135deg,
+    hsl(13, 100%, 72%),
+    hsl(353, 100%, 62%)
+  );
+
+  --gradient-body: linear-gradient(135deg,
+    hsl(237, 17%, 21%),
+    hsl(237, 23%, 31%)
+  );
+}
+
+/* =========================
+   RESET + BASE
+========================= */
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Overpass', sans-serif;
+  font-size: 16px;
+  color: var(--gray-600);
+  background-color: var(--white);
+  line-height: 1.6;
+  font-family: 'Overpass', sans-serif;
+  font-size: 16px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.hero {
+  background:
+    url("images/bg-pattern-intro-desktop.svg"),
+    var(--gradient-intro);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+.logo, .nav-links, .btn {
+  font-family: 'Ubuntu', sans-serif;
+}
+
+/* ===== DROPDOWN CONNECT ===== */
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-family: 'Ubuntu', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 2.5rem;
+  left: 0;
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+  min-width: 160px;
+  display: none;
+}
+
+.dropdown-menu a {
+  color: var(--gray-600);
+}
+
+.dropdown-menu.open {
+  display: block;
+}
+
+.dropdown-btn img.rotate {
+  transform: rotate(180deg);
+}
+
+
+/* =========================
+   HEADER / HERO
+========================= */
+.hero {
+  background: var(--gradient-intro);
+  color: var(--white);
+  border-bottom-left-radius: 80px;
+  padding: 3rem 1.5rem 6rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.auth {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.signup {
+  background: var(--white);
+  color: var(--red-500);
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.hero-content {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.hero-content h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn.primary {
+  background: var(--white);
+  color: var(--red-500);
+}
+
+.btn.secondary {
+  border: 1px solid var(--white);
+  color: var(--white);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+  padding: 6rem 1.5rem;
+}
+
+.section h2,
+.section h3 {
+  color: var(--blue-900);
+}
+
+.section .content {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.section .text {
+  flex: 1;
+}
+
+.section .image,
+.section .phones {
+  flex: 1;
+  min-height: 300px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* =========================
+   INFRASTRUCTURE SECTION
+========================= */
+.infrastructure {
+  background: var(--gradient-body);
+  color: var(--white);
+  border-radius: 0 80px 0 80px;
+}
+
+.infrastructure h2 {
+  color: var(--white);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  background: var(--gray-900);
+  color: var(--white);
+  padding: 4rem 1.5rem;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-links {
+  display: flex;
+  gap: 4rem;
+}
+
+.footer-links h4 {
+  font-family: 'Ubuntu', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.footer-links a {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: hsl(240, 2%, 79%);
+}
+
+/* =========================
+   RESPONSIVE (MOBILE)
+========================= */
+@media (max-width: 768px) {
+  .nav-links,
+  .auth {
+    display: none;
+  }
+
+  .section .content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    text-align: center;
+  }
+}
